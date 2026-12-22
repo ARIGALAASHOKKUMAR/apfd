@@ -22,6 +22,7 @@ import ContactDetails from './ContactDetails';
 import { BASE_SERVER_URL_UPLOADS, myAxios, myAxiosLogin, PROD_BASE_URL } from '../utils/utils';
 import Home from './Home';
 import AboutUs from './AboutUs';
+import Teachingandlivedemo from './Teachingandlivedemo';
 
 // Public pages can be opened before login configures shared clients.
 if (!myAxios.defaults.baseURL) myAxios.defaults.baseURL = PROD_BASE_URL;
@@ -56,6 +57,7 @@ const carouselImages = [
 
 export default function PublicHome({ navigation }) {
   const [active, setActive] = useState('home');
+  const [showTeaching, setShowTeaching] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const flatListRef = useRef(null);
 
@@ -107,9 +109,11 @@ export default function PublicHome({ navigation }) {
   );
 
   const renderContent = () => {
+    if (showTeaching) return <Teachingandlivedemo />;
+
     switch (active) {
       case 'home':
-        return <Home />;
+        return <Home onOpenTeaching={() => setShowTeaching(true)} />;
 
       case 'about':
         return <AboutUs />;
@@ -136,22 +140,34 @@ export default function PublicHome({ navigation }) {
 
         {/* Header */}
         <View style={styles.topbar}>
-          <View style={styles.brandSeal}>
+          {/* Left group: state logo + brand text */}
+          <View style={styles.topbarLeft}>
+            <View style={styles.brandSeal}>
+              <Image
+                source={{
+                  uri: 'https://forests.ap.gov.in/uploads/images/aplogo.png',
+                }}
+                style={styles.stateLogo}
+                resizeMode="contain"
+              />
+            </View>
+
+            <View style={styles.brand}>
+              <Text style={styles.brandName}>Government of Andhra Pradesh</Text>
+              <Text style={styles.brandSub}>FOREST DEPARTMENT</Text>
+            </View>
+            <View style={[styles.brandSeal, styles.departmentSeal]}>
             <Image
               source={{
-                uri: 'https://forests.ap.gov.in/uploads/images/aplogo.png',
+                uri: 'https://forests.ap.gov.in/uploads/images/apfd-logo-2.png',
               }}
-              style={styles.stateLogo}
+              style={styles.deptLogo}
               resizeMode="contain"
             />
           </View>
-
-          <View style={styles.brand}>
-            <Text style={styles.brandName}>Government of Andhra Pradesh</Text>
-            <Text style={styles.brandSub}>FOREST DEPARTMENT</Text>
           </View>
 
-          {/* Staff Login */}
+          {/* Staff Login (commented out) */}
           {/* 
           <TouchableOpacity
             onPress={() => navigation.navigate('Login')}
@@ -162,15 +178,8 @@ export default function PublicHome({ navigation }) {
           </TouchableOpacity>
           */}
 
-          <View style={[styles.brandSeal, styles.departmentSeal]}>
-            <Image
-              source={{
-                uri: 'https://forests.ap.gov.in/uploads/images/apfd-logo-2.png',
-              }}
-              style={styles.deptLogo}
-              resizeMode="contain"
-            />
-          </View>
+          {/* Right: department logo pinned to the far right */}
+          
         </View>
 
         {/* ===== CAROUSEL ===== */}
@@ -245,7 +254,10 @@ export default function PublicHome({ navigation }) {
           return (
             <TouchableOpacity
               key={item.key}
-              onPress={() => setActive(item.key)}
+              onPress={() => {
+                setShowTeaching(false);
+                setActive(item.key);
+              }}
               style={styles.bottomTab}
               accessibilityRole="button"
               accessibilityState={{ selected }}
@@ -290,12 +302,21 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
 
+  // ===== Header (3 elements side by side, last pinned right) =====
   topbar: {
     minHeight: 76,
     paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'space-between',
     backgroundColor: '#f6f5ef',
+  },
+
+  topbarLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexShrink: 1,
+    marginRight: 8,
   },
 
   brandSeal: {
@@ -322,11 +343,12 @@ const styles = StyleSheet.create({
 
   departmentSeal: {
     marginRight: 0,
-    marginLeft: 9,
+    marginLeft: 10,
+    flexShrink: 0,
   },
 
   brand: {
-    flex: 1,
+    flexShrink: 1,
   },
 
   brandName: {
@@ -375,7 +397,7 @@ const styles = StyleSheet.create({
   },
 
   carouselSlide: {
-    width: SCREEN_WIDTH - 28, // account for 14px margin each side
+    width: SCREEN_WIDTH - 28,
     height: 190,
     justifyContent: 'flex-end',
   },
@@ -391,7 +413,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(7,35,21,0.1)',
   },
 
-  // Arrows
   arrowBtn: {
     position: 'absolute',
     top: '50%',
@@ -443,7 +464,6 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
 
-  // Dots — pinned to the bottom of the carousel
   dotsContainer: {
     position: 'absolute',
     bottom: 10,

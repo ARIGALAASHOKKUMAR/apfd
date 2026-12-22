@@ -1,11 +1,11 @@
-
 import React from 'react';
 import {
   ScrollView,
   StyleSheet,
   Text,
   View,
-  Image
+  Image,
+  TouchableOpacity,
 } from 'react-native';
 import { BASE_SERVER_URL_UPLOADS } from '../utils/utils';
 
@@ -35,34 +35,55 @@ const leaders = [
   },
 ];
 
-const Home = () => (
-  <ScrollView contentContainerStyle={styles.wrap}>
-    {leaders.map((each, index) => (
-      <View style={styles.feature} key={index}>
-        <Image
-          source={{ uri: each.image }}
-          style={styles.image}
-          resizeMode="contain"
-        />
+const Home = ({ onOpenTeaching }) => {
+  return (
+    <ScrollView contentContainerStyle={styles.wrap}>
 
-        <View style={styles.copy}>
-          <Text style={styles.heading}>
-            {each.name}
-          </Text>
+      <TouchableOpacity
+        onPress={onOpenTeaching}
+        activeOpacity={0.7}
+      >
+        <Text style={styles.demoTitle}>
+          Teaching and Live Code Demo
+        </Text>
+      </TouchableOpacity>
 
-          <Text style={styles.bodySmall}>
-            {each.position}
-          </Text>
+      {leaders.map((each, index) => (
+        <View style={styles.feature} key={index}>
+          <Image
+            source={{ uri: each.image }}
+            style={styles.image}
+            resizeMode="contain"
+          />
+
+          <View style={styles.copy}>
+            <Text style={styles.heading}>
+              {each.name}
+            </Text>
+
+            <Text style={styles.bodySmall}>
+              {each.position}
+            </Text>
+          </View>
         </View>
-      </View>
-    ))}
-  </ScrollView>
-);
+      ))}
+
+    </ScrollView>
+  );
+};
 
 const styles = StyleSheet.create({
   wrap: {
     padding: 20,
     paddingBottom: 32,
+  },
+  demoTitle: {
+    textAlign: 'center',
+    fontWeight: 'bold',
+    fontSize: 20,
+    color: 'blue',
+    textDecorationLine: 'underline',
+    marginBottom: 10,
   },
   feature: {
     flexDirection: 'row',
