@@ -85,6 +85,7 @@ const styles = StyleSheet.create({
     color: 'blue',
     textDecorationLine: 'underline',
     marginBottom: 5,
+    marginTop:-15
   },
   feature: {
     flexDirection: 'row',
