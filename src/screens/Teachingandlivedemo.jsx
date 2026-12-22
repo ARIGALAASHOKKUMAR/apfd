@@ -18,7 +18,7 @@ const Teachingandlivedemo = () => {
     "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-download/bucket/documents.socialwlfare.apcfss.in/APFD/UPLOADS/1797500311266_WhatsAppImage2026-12-17at2.36.29PM(2).jpeg",
   ];
 
-  const documentUrl = "../files/vconcarbon.docx";
+  const documentUrl = "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-download/bucket/documents.socialwlfare.apcfss.in/APFD/UPLOADS/1797960568031_vconcarbon(1).pdf";
 
   const openPdf = async (path) => {
       if (!path) return;
