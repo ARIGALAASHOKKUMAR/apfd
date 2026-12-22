@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Image, ImageBackground, SafeAreaView, ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ImageBackground, ScrollView, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import Tenders from './Tenders';
 import AboutUs from './AboutUs';
@@ -22,7 +23,7 @@ const sectionTitles = { tenders: 'Current tenders', about: 'About the department
 export default function PublicHome({ navigation }) {
   const [active, setActive] = useState('about');
   return (
-    <SafeAreaView style={styles.safe}>
+    <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       <StatusBar barStyle="dark-content" backgroundColor="#f5f7f2" />
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.topbar}>

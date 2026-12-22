@@ -1,4 +1,5 @@
 import { ToastProvider } from "react-native-sprinkle-toast";
+import { SafeAreaProvider, initialWindowMetrics } from "react-native-safe-area-context";
 import Routes from "./src/Routes";
 
 
@@ -11,9 +12,11 @@ import Routes from "./src/Routes";
 export default function App() {
   return (
     <>
-    <ToastProvider>
-      <Routes />
-      </ToastProvider>
+      <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+        <ToastProvider>
+          <Routes />
+        </ToastProvider>
+      </SafeAreaProvider>
     </>
   );
 }
