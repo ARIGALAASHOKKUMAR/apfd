@@ -5,9 +5,9 @@ import { Feather } from '@expo/vector-icons';
 const RTI_ACT_URL = 'https://forests.ap.gov.in/uploads/RTI/RTI-Act.pdf';
 const RTI = () => (
   <ScrollView contentContainerStyle={styles.wrap}>
-    <Text style={styles.eyebrow}>TRANSPARENCY</Text><Text style={styles.title}>Right to Information</Text>
-    <Text style={styles.body}>The Right to Information Act, 2005 helps citizens access information held by public authorities. The Forest Department is committed to transparent, accountable public service.</Text>
-    <View style={styles.card}><View style={styles.icon}><Feather name="info" size={21} color="#1d6b4d" /></View><Text style={styles.cardTitle}>How to request information</Text><Text style={styles.bodySmall}>Submit a written application to the designated Public Information Officer. Include the information you are seeking and the prescribed application fee, where applicable.</Text></View>
+    {/* <Text style={styles.eyebrow}>TRANSPARENCY</Text><Text style={styles.title}>Right to Information</Text>
+    <Text style={styles.body}>The Right to Information Act, 2005 helps citizens access information held by public authorities. The Forest Department is committed to transparent, accountable public service.</Text> */}
+    <View style={styles.card}><Text style={styles.cardTitle}>How to request information</Text><Text style={styles.bodySmall}>Submit a written application to the designated Public Information Officer. Include the information you are seeking and the prescribed application fee, where applicable.</Text></View>
     <TouchableOpacity style={styles.button} onPress={() => Linking.openURL(RTI_ACT_URL)}><Feather name="file-text" size={17} color="#fff" /><Text style={styles.buttonText}>View RTI Act (PDF)</Text><Feather name="arrow-up-right" size={17} color="#fff" /></TouchableOpacity>
   </ScrollView>
 );

@@ -17,6 +17,9 @@ export const UAT_BASE_URL = "https://swapi.dev.nidhi.apcfss.in/apsawmills/";
 // `myAxios.defaults.baseURL` / `myAxiosLogin.defaults.baseURL` at runtime.
 export const base_url = PROD_BASE_URL;
 
+export const BASE_SERVER_URL_UPLOADS = "https://forests.ap.gov.in/uploads/";
+
+
 export const IMG_UPLOAD_URL =
   "https://api.apfd.apcfss.in/socialwelfaredms/user-defined-path/file-upload/bucket/documents.socialwlfare.apcfss.in/";
 export const IMG_DOWNLOAD_URL =
@@ -24,6 +27,8 @@ export const IMG_DOWNLOAD_URL =
 
 const state = store.getState();
 const accessToken = state.LoginReducer.token;
+
+
 
 // ---------------------------------------------------------------------------
 // Axios instances — NO static baseURL here.

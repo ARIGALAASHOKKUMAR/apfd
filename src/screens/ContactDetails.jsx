@@ -57,7 +57,6 @@ export default function ContactDetails() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.intro}>Reach the Forest Department or contact an officer in your circle.</Text>
 
       <View style={styles.helplineCard}>
         <View style={styles.helplineTop}><View style={styles.helplineIcon}><Feather name="phone-call" size={17} color="#f0d99b" /></View><View style={styles.helplineCopy}><Text style={styles.helplineEyebrow}>24 × 7 FOREST HELPLINE</Text><Text style={styles.helplineTitle}>Report wildlife concerns</Text></View></View>
@@ -75,12 +74,11 @@ export default function ContactDetails() {
         <Text style={styles.address}>P.V.S. Landmark, near APIIC Towers, Mangalagiri, Guntur District – 522503, Andhra Pradesh</Text>
         <View style={styles.officeActions}>
           <TouchableOpacity style={styles.contactAction} onPress={() => openUrl('tel:08632377500')}><Feather name="phone" size={14} color="#276044" /><Text style={styles.actionText}>(0863) 2377500, 599</Text></TouchableOpacity>
-          <TouchableOpacity style={styles.contactAction} onPress={() => openUrl('mailto:prlccf_hf_apfd@ap.gov.in')}><Feather name="mail" size={14} color="#276044" /><Text style={styles.actionText}>Email office</Text></TouchableOpacity>
+          <TouchableOpacity style={styles.contactAction} onPress={() => openUrl('mailto:prlccf_hf_apfd@ap.gov.in')}><Feather name="mail" size={14} color="#276044" /><Text style={styles.actionText}>prlccf_hf_apfd@ap.gov.in</Text></TouchableOpacity>
         </View>
         <TouchableOpacity style={styles.mapButton} onPress={() => openUrl('https://maps.google.com/?q=Aranya+Bhavan+Mangalagiri')}><Feather name="navigation" size={14} color="#fff" /><Text style={styles.mapButtonText}>Open location</Text><Feather name="arrow-up-right" size={14} color="#fff" /></TouchableOpacity>
       </View>
 
-      <View style={styles.officerHeader}><View><Text style={styles.officerEyebrow}>CIRCLE DIRECTORY</Text><Text style={styles.officerTitle}>Contact an officer</Text></View><TouchableOpacity style={styles.refresh} onPress={loadContacts} accessibilityLabel="Refresh contacts"><Feather name="rotate-cw" size={15} color="#315843" /></TouchableOpacity></View>
 
       {loading ? <View style={styles.stateCard}><ActivityIndicator color="#286044" /><Text style={styles.stateText}>Loading circle contacts…</Text></View> : error ? <View style={styles.stateCard}><Feather name="wifi-off" size={20} color="#8d704c" /><Text style={styles.stateTitle}>Contacts couldn’t load</Text><TouchableOpacity onPress={loadContacts}><Text style={styles.retry}>Try again</Text></TouchableOpacity></View> : grouped.length === 0 ? <View style={styles.stateCard}><Text style={styles.stateTitle}>No officer contacts available</Text></View> : (
         <>
