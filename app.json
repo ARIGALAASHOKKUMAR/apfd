@@ -3,8 +3,7 @@
     "name": "APFD",
     "slug": "apfd",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "https://forests.ap.gov.in/uploads/images/apfd-logo-2.png",
+  "icon": "./assets/512512.jpeg",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "https://forests.ap.gov.in/uploads/images/AranyaRamam.png",
