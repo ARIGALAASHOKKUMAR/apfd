@@ -12,15 +12,15 @@ if (!myAxios.defaults.baseURL) myAxios.defaults.baseURL = PROD_BASE_URL;
 if (!myAxiosLogin.defaults.baseURL) myAxiosLogin.defaults.baseURL = PROD_BASE_URL;
 
 const sections = [
-  { key: 'tenders', label: 'Tenders', icon: 'file-text' },
   { key: 'about', label: 'About us', icon: 'compass' },
+  { key: 'tenders', label: 'Tenders', icon: 'file-text' },
   { key: 'rti', label: 'RTI', icon: 'eye' },
   { key: 'contact', label: 'Contact', icon: 'phone' },
 ];
 const sectionTitles = { tenders: 'Current tenders', about: 'About the department', rti: 'Right to Information', contact: 'Contact details' };
 
 export default function PublicHome({ navigation }) {
-  const [active, setActive] = useState('tenders');
+  const [active, setActive] = useState('about');
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar barStyle="dark-content" backgroundColor="#f5f7f2" />
