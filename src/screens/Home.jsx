@@ -44,7 +44,8 @@ const Home = ({ onOpenTeaching }) => {
         activeOpacity={0.7}
       >
         <Text style={styles.demoTitle}>
-          Teaching and Live Code Demo
+         Teaching and Live Code Demo by Sri B. Sundar, IFS APCCF (Admin & IT)
+
         </Text>
       </TouchableOpacity>
 
@@ -80,10 +81,10 @@ const styles = StyleSheet.create({
   demoTitle: {
     textAlign: 'center',
     fontWeight: 'bold',
-    fontSize: 20,
+    fontSize: 11,
     color: 'blue',
     textDecorationLine: 'underline',
-    marginBottom: 10,
+    marginBottom: 5,
   },
   feature: {
     flexDirection: 'row',
